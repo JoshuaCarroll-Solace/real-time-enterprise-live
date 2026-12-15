@@ -173,7 +173,7 @@ button.add:disabled{background:#EAEAEA;color:var(--g60)}
     if (m.s && /^[\w-]{1,40}$/.test(m.s) && m.s !== L.s) {          // a new session: forget the old one's results and join
       if (L.s) c.unsubscribe(lcSub(L.s));
       L.s = m.s; L.rows.clear(); L.max = 2; L.open = null; c.subscribe(lcSub(L.s), { qos: 0 }); lcHello();
-    }
+    } else if (L.s && L.late && !L.got) lcHello();                  // no answer yet (a new room's engine can be a few seconds behind its broker): ask again, on the deck's next announcement
     lcRender();
   }
   function lcRow(lv, m) {                                            // X/lc/<session>/p/<participant>/<n>
